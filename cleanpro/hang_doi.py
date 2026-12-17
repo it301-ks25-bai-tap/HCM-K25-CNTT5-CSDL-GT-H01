@@ -38,22 +38,54 @@ class LinkedQueue:
 
     def enqueue(self, value):
         """Thêm value vào cuối hàng trong O(1)."""
-        # HOAN_THIEN
-        pass
+        don_moi = Node(value)
+        if self.head is None:
+            self.head = self.tail = don_moi
+        else:
+            self.tail.next = don_moi
+            self.tail = don_moi
+        self._size += 1
 
     def dequeue(self):
         """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
         (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
-        # HOAN_THIEN
-        pass
+        if self.head is None:
+            raise IndexError("Hàng rỗng")
+        temp = self.head.value
+        self.head = self.head.next
+        if self.head is None:
+            self.tail = None
+        self._size -= 1
+        return temp
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
-        # HOAN_THIEN
-        pass
+        return self._size
 
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Đơn giặt có mã đơn giặt value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        prev = None
+        current = self.head
+
+        while current is not None:
+            if current.value == value:
+                # Trường hợp node cần xoá là head
+                if prev is None:
+                    self.head = current.next
+                    # Nếu hàng chỉ có 1 phần tử thì tail cũng phải về None
+                    if self.head is None:
+                        self.tail = None
+                else:
+                    prev.next = current.next
+                    # Nếu node cần xoá là tail thì cập nhật lại tail là prev
+                    if current is self.tail:
+                        self.tail = prev
+
+                self._size -= 1
+                return True
+
+            prev = current
+            current = current.next
+
+        return False
